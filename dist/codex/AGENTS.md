@@ -240,7 +240,9 @@ Use without discussion. Anything else is a proposal, not a step.
   Query, Zod, Vitest.
 - Backend: Go by default for application APIs, modules, auth, high concurrency, and pipelines.
   For intentional TypeScript backends use Fastify or Express. Use FastAPI + Pydantic v2 only for
-  AI, ML, or Python-dependent work; never use Python for a general application backend.
+  AI, ML, or Python-dependent work; never use Python for a general application backend. Rust
+  is an approved option for new services alongside Go and Python; name the framework in
+  `docs/decisions/`.
 - Data: PostgreSQL is the source of truth; Prisma for TypeScript; ClickHouse via PeerDB CDC for
   analytics, never application writes; Redis for reconstructible cache and ephemeral state.
 - Data + auth alternative: Supabase (PostgreSQL + Auth together) may be **proposed** for a new

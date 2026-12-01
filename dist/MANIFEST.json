@@ -1,12 +1,12 @@
 {
   "artifacts": {
     "agents/AGENTS.md": {
-      "bytes": 42473,
-      "sha256": "91bf5686748f12391fdc7474727ff5e301362b77cc501431f3d7a1812a0d787d"
+      "bytes": 42445,
+      "sha256": "cd8f01e63ad326e03af9aee5739f9090bca543f3cf7a0a331a078fc89fd626c8"
     },
     "codex/AGENTS.md": {
-      "bytes": 18575,
-      "sha256": "f5fd8be9374f47b31d623e911dd084cf58e97f52e98e0ea7f69311631d709350"
+      "bytes": 18689,
+      "sha256": "d40fcd5e694b6ff3157967c06320607afb2eeddc292bd8cc438bbcb56273263f"
     },
     "rules/airules-ai-data-schema.md": {
       "bytes": 5090,
@@ -188,12 +188,12 @@
   "budgets": [
     {
       "budget": 25600,
-      "bytes": 24521,
+      "bytes": 24493,
       "file": "core layer"
     },
     {
       "budget": 20480,
-      "bytes": 18575,
+      "bytes": 18689,
       "file": "dist/codex/AGENTS.md"
     }
   ],

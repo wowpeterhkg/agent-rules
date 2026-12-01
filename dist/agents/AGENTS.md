@@ -368,6 +368,7 @@ about *what is allowed*.
 | Backend — Go | Default for application APIs, modules, authentication, high-concurrency cores, and pipelines |
 | Backend — TypeScript | Fastify or Express |
 | Backend — Python / AI | FastAPI and Pydantic v2 only for AI, ML, or Python-dependent workflows |
+| Backend — Rust | Approved option for new services, alongside Go and Python; name the framework in `docs/decisions/` |
 | Data | PostgreSQL as source of truth; Prisma for TypeScript services; ClickHouse (+ PeerDB CDC) for analytics; Redis for cache |
 | Infra | Docker multi-stage builds, Docker Compose, nginx, Docker Hub |
 | Data + auth — proposal only | Supabase (PostgreSQL + Auth in one service) — see below |
@@ -378,13 +379,12 @@ reconstructible — it is not a source of truth.
 
 ## Choosing between approved backends
 
-The set is broad on purpose, which makes the selection criteria the part that matters.
-
 | Workload | Choose |
 | --- | --- |
 | Application APIs, modules, authentication, high concurrency, pipelines | Go |
 | Intentionally TypeScript backend | Fastify or Express |
 | AI, ML, model orchestration, or Python-dependent workflow | FastAPI |
+| Performance- or memory-safety-critical service, or a team already fluent in Rust | Rust |
 
 State which you are using and why at project start, and record it in `docs/decisions/`. Never mix
 two backend frameworks inside one service.
@@ -396,9 +396,6 @@ that needs both relational storage and auth. It is not on the automatic-approval
 say what it replaces (PostgreSQL plus a separate auth component), why the approved combination
 does not fit, and the cost — operational surface, vendor lock-in, migration path; then **STOP and
 wait for a yes**. Do not install it or build on it before that yes.
-
-Projects already using Supabase are exempt. Never migrate an existing project to it on your own
-initiative — say it once as a suggestion and leave it.
 
 ## Anything not listed
 
