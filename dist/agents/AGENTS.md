@@ -368,7 +368,7 @@ about *what is allowed*.
 | Backend — Go | Default for application APIs, modules, authentication, high-concurrency cores, and pipelines |
 | Backend — TypeScript | Fastify or Express |
 | Backend — Python / AI | FastAPI and Pydantic v2 only for AI, ML, or Python-dependent workflows |
-| Backend — Rust | Performance-critical AI paths only: inference serving, streaming, ingestion; not general application APIs |
+| Backend — Rust | Approved option for new services, alongside Go and Python; name the framework in `docs/decisions/` |
 | Data | PostgreSQL as source of truth; Prisma for TypeScript services; ClickHouse (+ PeerDB CDC) for analytics; Redis for cache |
 | Infra | Docker multi-stage builds, Docker Compose, nginx, Docker Hub |
 | Data + auth — proposal only | Supabase (PostgreSQL + Auth in one service) — see below |
@@ -384,7 +384,7 @@ reconstructible — it is not a source of truth.
 | Application APIs, modules, authentication, high concurrency, pipelines | Go |
 | Intentionally TypeScript backend | Fastify or Express |
 | AI, ML, model orchestration, or Python-dependent workflow | FastAPI |
-| Performance-critical AI serving, streaming, or ingestion | Rust |
+| Performance- or memory-safety-critical service, or a team already fluent in Rust | Rust |
 
 State which you are using and why at project start, and record it in `docs/decisions/`. Never mix
 two backend frameworks inside one service.
