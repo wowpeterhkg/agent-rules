@@ -10,7 +10,8 @@ digest: |
     Query, Zod, Vitest.
   - Backend: Go by default for application APIs, modules, auth, high concurrency, and pipelines.
     For intentional TypeScript backends use Fastify or Express. Use FastAPI + Pydantic v2 only for
-    AI, ML, or Python-dependent work; never use Python for a general application backend.
+    AI, ML, or Python-dependent work; never use Python for a general application backend. Use
+    Rust only for performance-critical AI paths (inference serving, streaming, ingestion).
   - Data: PostgreSQL is the source of truth; Prisma for TypeScript; ClickHouse via PeerDB CDC for
     analytics, never application writes; Redis for reconstructible cache and ephemeral state.
   - Data + auth alternative: Supabase (PostgreSQL + Auth together) may be **proposed** for a new
@@ -41,6 +42,7 @@ about *what is allowed*.
 | Backend — Go | Default for application APIs, modules, authentication, high-concurrency cores, and pipelines |
 | Backend — TypeScript | Fastify or Express |
 | Backend — Python / AI | FastAPI and Pydantic v2 only for AI, ML, or Python-dependent workflows |
+| Backend — Rust | Performance-critical AI paths only: inference serving, streaming, ingestion; not general application APIs |
 | Data | PostgreSQL as source of truth; Prisma for TypeScript services; ClickHouse (+ PeerDB CDC) for analytics; Redis for cache |
 | Infra | Docker multi-stage builds, Docker Compose, nginx, Docker Hub |
 | Data + auth — proposal only | Supabase (PostgreSQL + Auth in one service) — see below |
@@ -51,13 +53,12 @@ reconstructible — it is not a source of truth.
 
 ## Choosing between approved backends
 
-The set is broad on purpose, which makes the selection criteria the part that matters.
-
 | Workload | Choose |
 | --- | --- |
 | Application APIs, modules, authentication, high concurrency, pipelines | Go |
 | Intentionally TypeScript backend | Fastify or Express |
 | AI, ML, model orchestration, or Python-dependent workflow | FastAPI |
+| Performance-critical AI serving, streaming, or ingestion | Rust |
 
 State which you are using and why at project start, and record it in `docs/decisions/`. Never mix
 two backend frameworks inside one service.
@@ -69,9 +70,6 @@ that needs both relational storage and auth. It is not on the automatic-approval
 say what it replaces (PostgreSQL plus a separate auth component), why the approved combination
 does not fit, and the cost — operational surface, vendor lock-in, migration path; then **STOP and
 wait for a yes**. Do not install it or build on it before that yes.
-
-Projects already using Supabase are exempt. Never migrate an existing project to it on your own
-initiative — say it once as a suggestion and leave it.
 
 ## Anything not listed
 
