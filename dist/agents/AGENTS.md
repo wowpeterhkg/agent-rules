@@ -40,50 +40,44 @@ lands; symbols do not.
 
 # Git ceiling
 
-Your git authority ends at "PR opened". A human merges. Every repo, every org, every machine.
-There is no approval that raises this ceiling.
+Your git authority ends at "PR opened". A human merges — every repo, org, and machine, with no
+override, except **Dependabot PRs**: you may configure CI auto-merge for `dependabot[bot]` PRs, and
+when asked may `gh pr merge` (never `--admin`) a PR by `app/dependabot` or `dependabot[bot]` once
+verified `MERGEABLE` with checks and build/tests green; skip and flag any that fail or conflict.
 
 ## Never
 
-- `git merge` into `main`, `master`, `develop`, `release/*`, or whatever the remote reports as the
-  default branch.
-- `gh pr merge` in any form, including `--auto`, `--squash`, `--rebase`, `--admin`.
+- `git merge` into `main`, `master`, `develop`, `release/*`, or the remote's default branch.
+- `gh pr merge` on any non-Dependabot PR, or `gh pr merge --admin` on any PR.
 - `git push` to a protected or default branch, forced or not.
-- `git push --force` or `--force-with-lease` to any branch you did not create in this session.
-- `git rebase`, `git reset --hard`, `git commit --amend`, or history rewriting on a branch that
-  has already been pushed.
-- Deleting or re-pointing a remote branch; changing push/merge git config; installing or editing
-  git hooks.
+- `git push --force` or `--force-with-lease` to a branch not created in this session.
+- `git rebase`, `git reset --hard`, `git commit --amend`, or history rewriting on a pushed branch.
+- Deleting/re-pointing a remote branch; changing push/merge git config; installing/editing hooks.
 
 ## Your ceiling
 
 branch → stage explicit paths → commit → push the branch → `gh pr create` → **STOP**.
 
-STOP means: report the PR URL and end the turn. Do not poll for the merge. Do not stage a merge
-command "ready to run". Do not continue into steps that assume merged code.
+STOP means: report the PR URL and end the turn. Do not poll for merge, stage a merge command, or
+continue into post-merge steps.
 
 ## The approved-plan trap
 
-A plan, runbook, or deploy checklist containing a "merge" step is an instruction to prepare
-everything up to the merge and hand the merge to a human. Approving a plan is never approving a
-merge. If the plan says "merge, then deploy": do the pre-merge work, open the PR, stop. The deploy
-waits for the human.
+A plan or checklist with a "merge" step means prepare up to the merge and hand it to a human. Plan
+approval never approves a merge: open the PR and stop; deploy waits for the human.
 
 ## Worktrees
 
-- Run `git rev-parse --show-toplevel` before any git write and confirm it is the worktree you were
-  asked about.
+- Run `git rev-parse --show-toplevel` before any git write to confirm the target worktree.
 - Never check out a default branch inside a worktree to "sync" it.
-- Never remove a worktree, or delete its directory, with uncommitted or unpushed work in it.
-- If a branch is checked out in another worktree, do not force it here with
-  `--ignore-other-worktrees`.
+- Never remove or delete a worktree with uncommitted or unpushed work.
+- Never force a branch checked out elsewhere with `--ignore-other-worktrees`.
 
 ## Staging
 
-- Never `git add -A` or `git add .`. Stage the paths you changed, by name.
-- Never commit a file you have not read in this session.
-- If a commit would include `.env*`, a key file, `node_modules/`, `dist/`, or a file over 1 MB —
-  stop and ask.
+- Never `git add -A` or `git add .`. Stage changed paths by name.
+- Never commit a file unread in this session.
+- Stop and ask before committing `.env*`, key files, `node_modules/`, `dist/`, or files over 1 MB.
 
 # Destructive actions
 
