@@ -1,60 +1,52 @@
 {
   "artifacts": {
     "agents/AGENTS.md": {
-      "bytes": 40537,
-      "sha256": "a59328778dcbb557e9f70aabfa34423ee720b603af435e5a58a4d835f8fb21de"
+      "bytes": 42343,
+      "sha256": "cc24bc69ac913a6f88b7292af173eda99d6e41af19186fce0635b8ef74919d6e"
     },
-    "claude/CLAUDE.md": {
-      "bytes": 341,
-      "sha256": "d2468b74a5d1825525d1297f7d3354922ae681bf601c193d5bd36e4faf01bcc0"
+    "codex/AGENTS.md": {
+      "bytes": 18587,
+      "sha256": "d04dc0cd97282513208a7028313a745a102439649ad1c8ed83acc594c38964b1"
     },
-    "claude/rules/airules-00-core.md": {
-      "bytes": 23363,
-      "sha256": "83593cb31ae084122cea313034b6fcc259c2d07d44b2ba3d415ff882e4c6c3c3"
-    },
-    "claude/rules/airules-ai-data-schema.md": {
+    "rules/airules-ai-data-schema.md": {
       "bytes": 5090,
       "sha256": "4fac87e7aa3277037f8f85b8071265fbe1428431fe4eb8734ad758a697844326"
     },
-    "claude/rules/airules-backend-api.md": {
+    "rules/airules-backend-api.md": {
       "bytes": 1811,
       "sha256": "56e9ad9c796a58823603319ac87fd26ee2e2b4e16d057894d12b212ebc3ad74c"
     },
-    "claude/rules/airules-ci-workflows.md": {
+    "rules/airules-ci-workflows.md": {
       "bytes": 815,
       "sha256": "4b61052345bfa1ef6895d8c86744bfad7dc4c661151724a5d1ebdf96197b47eb"
     },
-    "claude/rules/airules-containers.md": {
+    "rules/airules-containers.md": {
       "bytes": 1245,
       "sha256": "19aa18760a210b0e4fd1c5f7e42f67c23a4cd5e01440ad588f47cc4555265641"
     },
-    "claude/rules/airules-persistence.md": {
-      "bytes": 3626,
-      "sha256": "1d00eb786426bb6e2c502c74e89b0ee96c5f806053ec1ccbc81980a41e01d559"
+    "rules/airules-persistence.md": {
+      "bytes": 3979,
+      "sha256": "b0d740ae74eeb9fb15c215edfd0ac2eed6e444ab6b80c63c6301ab67295dbae2"
     },
-    "claude/rules/airules-python.md": {
+    "rules/airules-python.md": {
       "bytes": 1341,
       "sha256": "46dd2b9bb6913a18f3920b0b22a8f0a406e1eb7fb8c72d6c5fcf9c7b7664eb5c"
     },
-    "claude/rules/airules-react.md": {
+    "rules/airules-react.md": {
       "bytes": 1051,
       "sha256": "81ccda7a3a7d273a76afe9b7642033b09bf68718f0567f19d4ff64189a5977f6"
     },
-    "claude/rules/airules-security-architecture.md": {
+    "rules/airules-security-architecture.md": {
       "bytes": 1210,
       "sha256": "ca60cb67769efc2a2e0a7b7567536fa2adab504745aef69a1cdc04ebb32cad31"
     },
-    "claude/rules/airules-tests.md": {
+    "rules/airules-tests.md": {
       "bytes": 1127,
       "sha256": "b5434ae768cb1e02024fc656c2a4ccdb89b020d0a197c6a85182e50d3549721b"
     },
-    "claude/rules/airules-typescript.md": {
+    "rules/airules-typescript.md": {
       "bytes": 1035,
       "sha256": "a00c5db02bb8a5decdf660155a0f351c07cce4ccced0dc87ccc0d343c8b5f829"
-    },
-    "codex/AGENTS.md": {
-      "bytes": 18296,
-      "sha256": "87a5a326867fea5f830e9d7515afe0f4ba92af28c3f7aafabb4dcb752522305e"
     },
     "skills/book-clean-architecture/SKILL.md": {
       "bytes": 6777,
@@ -145,8 +137,8 @@
       "sha256": "8cc7e2dc5e98a02215889706e0e7072bf30145b975e0d512b5a1d1462b2c2a8b"
     },
     "skills/idn-project-scaffold/SKILL.md": {
-      "bytes": 5724,
-      "sha256": "88dd8c46bdaf2708b5ddcac5000433490f557f48309e2f2863aee6b5a96e9594"
+      "bytes": 6222,
+      "sha256": "9b6ebf0bcf586fb301e71ece80e0b154f72cfe369bcbed60864c9e3bd4226d01"
     },
     "skills/idn-project-scaffold/templates/api-design.md": {
       "bytes": 566,
@@ -195,18 +187,18 @@
   },
   "budgets": [
     {
-      "budget": 24576,
-      "bytes": 23363,
-      "file": "dist/claude/rules/airules-00-core.md"
+      "budget": 25600,
+      "bytes": 24391,
+      "file": "core layer"
     },
     {
-      "budget": 18432,
-      "bytes": 18296,
+      "budget": 20480,
+      "bytes": 18587,
       "file": "dist/codex/AGENTS.md"
     }
   ],
   "prefix_token": "@AIRULES_PREFIX@",
-  "scoped_bytes": 18351,
+  "scoped_bytes": 18704,
   "skills": [
     "book-clean-architecture",
     "book-code-construction",
