@@ -4,6 +4,7 @@ set -eu
 REPO=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
 AIRULES_STATE=$(mktemp -d)
 export AIRULES_STATE
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=../lib/common.sh
 . "$REPO/lib/common.sh"
 state_init
